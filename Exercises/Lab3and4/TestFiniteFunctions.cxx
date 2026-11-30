@@ -1,0 +1,49 @@
+/* 
+Paulina Ulahelova
+30/10/2026
+c++ SUPA COURSE
+ASSIGNMENT 2: Testing the FiniteFunction against the mystery data
+*/
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include "FiniteFunctions.h" //Assignment's pre-written base class
+
+int main(){
+
+    //reading the mysetry data - file has one number per line, no header
+    std::vector<double> data;
+    std::ifstream dataFile("Outputs/data/MysteryData24210.txt");
+
+    if (!dataFile.is_open()){
+        std::cout << "ERROR! Couldn't open the mystery file." << std::endl;
+        return -1;
+    }
+
+    double value;
+    while (dataFile >> value){
+        data.push_back(value);
+    }
+
+    dataFile.close();
+
+    //check that everything wsa read
+    std::cout << "Read" << data.size() << " data points." << std::endl;
+
+    //creating the function object using the constructor: (range min, range max, output name)
+    //range min and max run from -10 to 10
+    FiniteFunction defaultFunction(-10.0, 10.0, "DefaultFunction");
+
+    //telling the object what to draw
+    defaultFunction.plotFunction();     //the function itself, f(x) = 1/(1+x^2)
+    defaultFunction.plotData(data,50);     //the data as a histogram with 50 bins
+
+    //print the information about the function: range, integral, name
+    //integral is used to normalize the curve on the plot
+    defaultFunction.printInfo();
+
+
+    return 0;
+}   // the defaultFunction is destroyed here so its destructor runs and saves the plot
