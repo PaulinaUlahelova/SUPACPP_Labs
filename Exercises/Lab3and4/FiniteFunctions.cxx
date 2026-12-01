@@ -66,7 +66,7 @@ Integration by hand (output needed to normalise function when plotting)
 //fixing it with integration using the trapezoidal rule
 //splitting the range into Ndiv thin slices and adding up their areas
 //integral = sum (from i=0 to N-1) {(f(x_i)+f(x_i+1))}* h / 2
-double FiniteFunction::integrate(int Ndiv){
+double FiniteFunction::integrate(int Ndiv){         //private
 
   //width of each slice (full range split into Ndiv pieces)
   // h = (b-a)/N

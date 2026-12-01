@@ -10,6 +10,7 @@ ASSIGNMENT 2: Testing the FiniteFunction against the mystery data
 #include <string>
 #include <vector>
 #include "FiniteFunctions.h" //Assignment's pre-written base class
+#include "Distributions.h"
 
 int main(){
 
@@ -43,6 +44,13 @@ int main(){
     //print the information about the function: range, integral, name
     //integral is used to normalize the curve on the plot
     defaultFunction.printInfo();
+
+    //1. NORMAL DISTRIBUTION: range min, range max, plot name, mu, sigma
+    NormalDistribution normal(-10.0, 10.0, "NormalDistribution", 0.0, 1.0);
+    normal.integral(10000); //calculate integral using 10000 slices
+    normal.printInfo();     //range, integral, name, mu, sigma
+    normal.plotFunction();     //draw the normal curve
+    normal.plotData(data, 50); //draw the mystery data on the same plot
 
 
     return 0;
