@@ -61,9 +61,36 @@ double FiniteFunction::callFunction(double x) {return this->invxsquared(x);}; //
 Integration by hand (output needed to normalise function when plotting)
 ###################
 */ 
-double FiniteFunction::integrate(int Ndiv){ //private
-  //ToDo write an integrator
-  return -99;  
+
+//the following is the incomplete class from the assignment 2
+//fixing it with integration using the trapezoidal rule
+//splitting the range into Ndiv thin slices and adding up their areas
+//integral = sum (from i=0 to N-1) {(f(x_i)+f(x_i+1))}* h / 2
+double FiniteFunction::integrate(int Ndiv){
+
+  //width of each slice (full range split into Ndiv pieces)
+  // h = (b-a)/N
+  double width = (m_RMax - m_RMin) / static_cast<double>(Ndiv);   //adding static_cast<double> to ensure decimal division
+
+  //total area starting at 0
+  double sum = 0;
+
+  //going through every slice from i = 0 (left) to i=NDiv-1 (right)
+  for (int i = 0; i < Ndiv; i++){
+
+    //x_i = a + i*h
+    double xLeft = m_RMin + i * width;
+    //x_i+1 = x_i +h
+    double xRight = xLeft + width;
+    
+    //the sum over i=0...N-1
+    //{(f(x_i) + f(x_i+1)}* h/ 2)
+    sum += (callFunction(xLeft) + callFunction(xRight)) / 2 * width;
+
+  }
+
+  //hand over the total area back (integral() stores it in m_Integral)
+  return sum;  
 }
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
