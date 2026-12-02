@@ -46,12 +46,22 @@ int main(){
     defaultFunction.printInfo();
 
     //1. NORMAL DISTRIBUTION: range min, range max, plot name, mu, sigma
-    NormalDistribution normal(-10.0, 10.0, "NormalDistribution", 0.0, 1.0);
+    //mu, sigma needs tuning to get the fit centered on the data
+    //or working it out from the formula...
+    NormalDistribution normal(-10.0, 10.0, "NormalDistribution", 2.0, 2.1);
     normal.integral(10000); //calculate integral using 10000 slices
     normal.printInfo();     //range, integral, name, mu, sigma
     normal.plotFunction();     //draw the normal curve
     normal.plotData(data, 50); //draw the mystery data on the same plot
 
+    //2. CAUCHY-LORENTZ DISTRIBUTION: range min, range max, plot name, x0, gamma
+    //x0, gamma needs tuning to get the fit centered on data
+    //or working it out from the formula...
+    CauchyLorentzDistribution cauchy(-10.0, 10.0, "CauchyLorentzDistribution", 2.0, 1.9);
+    cauchy.integral(10000); //calculate integral using 10000 slices
+    cauchy.printInfo();     //range, integral, name, x0, gamma
+    cauchy.plotFunction();     //draw the cauchy curve
+    cauchy.plotData(data, 50); //draw the mystery data on the same plot
 
     return 0;
 }   // the defaultFunction is destroyed here so its destructor runs and saves the plot
