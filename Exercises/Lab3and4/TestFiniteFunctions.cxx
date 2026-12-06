@@ -63,5 +63,14 @@ int main(){
     cauchy.plotFunction();     //draw the cauchy curve
     cauchy.plotData(data, 50); //draw the mystery data on the same plot
 
+    //3. CRYSTAL BALL DISTRIBUTION: range min, range max, plot name, xbar, sigma, alpha, n
+    //xbar, sigma, alpha, n needs tuning to get the fit centered on data
+    //or working it out from the formula...
+    CrystalBallDistribution crystal(-10.0, 10.0, "CrystalBallDistribution", 2.0, 2.0, 1.5, 2.0);
+    crystal.integral(10000); //calculate integral using 10000 slices
+    crystal.printInfo();     //range, integral, name, xbar, sigma, alpha, n
+    crystal.plotFunction();     //draw the crystal bar curve
+    crystal.plotData(data, 50); //draw the mystery data on the same plot
+    
     return 0;
 }   // the defaultFunction is destroyed here so its destructor runs and saves the plot

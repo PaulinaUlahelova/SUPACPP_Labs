@@ -64,3 +64,69 @@ ASSIGNMENT 2: Definitions of the distributions that inherit from FiniteFunction 
     std::cout << "x0: " << m_x0 << std::endl;
     std::cout << "gamma: " << m_gamma << std::endl;
  }
+
+ //3. CRYSTAL BALL DISTRIBUTION
+
+ //constructor - pass range and name to the parents, then check and store the parameters, and calculate the constants A,B,N ONCE (they dont depend on x)
+    CrystalBallDistribution::CrystalBallDistribution(double range_min, double range_max, std::string outfile, double xbar, double sigma, double alpha, double n) : FiniteFunction(range_min, range_max, outfile) 
+    {
+
+      //check parameters meet the conditions!
+      if (sigma <=0){
+         std::cout << "WARNING! Sigma MUST be bigger than 0. Setting sigma = 1." << std::endl;
+         sigma = 1.0;
+      }
+      if (alpha <=0){
+         std::cout << "WARNING! Alpha MUST be bigger than 0. Setting alpha = 1." << std::endl;
+         alpha = 1.0;
+      }
+      if (n <=1){
+         std::cout << "WARNING! n MUST be bigger than 1. Setting n = 2." << std::endl;
+         n = 2.0;
+      }
+
+      m_xbar = xbar;
+      m_sigma = sigma;
+      m_alpha = alpha;
+      m_n = n;
+
+
+      //constants, taking |alpha| = alpha as alpha>0 anyway
+      //A=(n/alpha)^n * exp(-alpha^2/2)
+      m_A = std::pow(n/ alpha, n) * std::exp(-alpha * alpha / 2.0);
+      //B= n/alpha - alpha
+      m_B = n/alpha - alpha;
+      //C= n/alpha * 1/(n-1) * exp(-alpha^2/2)
+      double C = n/alpha * 1.0 / (n-1.0)* std::exp(-alpha * alpha / 2.0);
+      //D = sqrt(pi/2) * (1 + erf(alpha/sqrt(2)))
+      double D = std::sqrt(M_PI / 2.0) * (1.0 + std::erf(alpha / std::sqrt(2.0)));
+      // N = 1/(sigma*(C+D))
+      m_N = 1.0 / (sigma * (C + D));
+    }
+
+    //formula for Crystal Ball Distribution
+    double CrystalBallDistribution::callFunction(double x){
+
+      //let z be the shortcut for the exponent
+      double z = (x - m_xbar) / m_sigma;
+
+      //equation for when z is > - alpha
+      if (z > -m_alpha){
+         //f(x)= N*exp(-z^2/2)
+         return m_N * std::exp(-z * z / 2);
+      }
+      //equation for when z is <= -alpha
+      else {
+         //f(x)=N*A*(B-z)^(-n)
+         return m_N * m_A * std::pow(m_B - z, -m_n);
+      }
+    }
+
+    //print the parent's info then the Crystal Ball parameters
+    void CrystalBallDistribution::printInfo(){
+      FiniteFunction::printInfo();
+      std::cout << "xbar: " << m_xbar << std::endl;
+      std::cout << "sigma: " << m_sigma << std::endl;
+      std::cout << "alpha: " << m_alpha << std::endl;
+      std::cout << "n: " << m_n << std::endl;
+    }
