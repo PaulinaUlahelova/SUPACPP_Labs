@@ -1,6 +1,6 @@
 CC=g++ #Name of compiler
 FLAGS=-std=c++20 -w #Compiler flags (the s makes it silent)
-TARGET=TestFiniteFunctions #Executable name
+TARGET=TestFiniteFunctions #Name of executable
 OBJECTS=TestFiniteFunctions.o FiniteFunctions.o Distributions.o
 LIBS=-I ../../GNUplot/ -lboost_iostreams
 
@@ -32,3 +32,5 @@ clean: #No targets just run shell command to rm object files and emacs backups
 
 cleantarget: #Delete the exectuable
 	@rm -f ${TARGET}
+
+
