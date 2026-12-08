@@ -4,6 +4,9 @@
 #include "FiniteFunctions.h"
 #include <filesystem> //To check extensions in a nice way
 
+#include <random>
+#include <algorithm>
+
 #include "gnuplot-iostream.h" //Needed to produce plots (not part of the course) 
 
 using std::filesystem::path;
@@ -125,6 +128,64 @@ void FiniteFunction::printInfo(){
   std::cout << "integral: " << m_Integral << ", calculated using " << m_IntDiv << " divisions" << std::endl;
   std::cout << "function: " << m_FunctionName << std::endl;
 }
+
+/*
+##################
+//Sampling
+##################
+*/
+
+//METROPOLIS SAMPLING: generates numberOfSamples points distribued like f(x)
+//because it uses callFunction it can work for any child class like Normal, Cauchy or Crystal Ball
+std::vector<double> FiniteFunction::metropolisSample(int numberOfSamples, double normalWidth){
+
+  //hold sampled points x_i
+  std::vector<double> samples;
+
+  //RANDOM NUMBERS: random_device seeds the Mersenne Twister engine
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_real_distribution<double> uniformRange(m_RMin, m_RMax);    //step 1: uniform within the range
+  std::normal_distribution<double> normalDist(0.0, normalWidth);                // step 2: normal distribution for y
+  std::uniform_real_distribution<double> uniform01(0.0, 1.0);             //step 4: uniform between 0 and 1 for T            
+
+  //STEP 1: generating a random number x_i within the range where the func is def., sampled from a uniform function
+  double x_i = uniformRange(gen);
+
+  //count how many of hte generated y values were accepted
+  int acceptedCount = 0;
+
+  for (int i = 0; i < numberOfSamples; i++){
+
+    //STEP 2: generating y from a normal distribution centered on x_i with standard deviation normalWidth
+    double y = x_i + normalDist(gen);
+
+    //the func. is only defined within the range so if y is out this range, it will not be accepted
+    if (y >= m_RMin && y <= m_RMax){
+
+      //STEP 3: computing A=min(f(y)/f(x_i), 1)
+      double A = std::min(callFunction(y)/callFunction(x_i) ,1.0);
+
+      //STEP 4: generating T between 0 and 1
+      //if T<A then accept y
+      double T = uniform01(gen);
+      if (T<A){
+        //STEP 5: y was accepted then x_(i+1) = y
+        x_i = y;
+        acceptedCount++;
+      }
+    }
+
+    //STEP 5: storing x_(i+1) if y is accepted, otherwise setting x_(i+1)=x_i (unchanged)
+    samples.push_back(x_i);
+  }
+
+  //fraction of generated y values that were accepted (for choosing normalWidth)
+  std::cout << "Metropolis acceptance rate: " << static_cast<double>(acceptedCount) / numberOfSamples << std::endl;
+
+  return samples;
+}
+
 
 /*
 ###################

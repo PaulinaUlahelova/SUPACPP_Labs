@@ -66,11 +66,17 @@ int main(){
     //3. CRYSTAL BALL DISTRIBUTION: range min, range max, plot name, xbar, sigma, alpha, n
     //xbar, sigma, alpha, n needs tuning to get the fit centered on data
     //or working it out from the formula...
+    //THIS is the distribution the data was sampled from! with xbar=2, sigma=2, alpha=1.5, n=2
     CrystalBallDistribution crystal(-10.0, 10.0, "CrystalBallDistribution", 2.0, 2.0, 1.5, 2.0);
     crystal.integral(10000); //calculate integral using 10000 slices
     crystal.printInfo();     //range, integral, name, xbar, sigma, alpha, n
     crystal.plotFunction();     //draw the crystal bar curve
     crystal.plotData(data, 50); //draw the mystery data on the same plot
     
+    //METROPOLIS ALGORITHM
+    //sampling new data from the crystal ball distribution and adding them to the plot
+    std::vector<double> samples = crystal.metropolisSample(100000, 3.0);
+    crystal.plotData(samples, 20, false); //false means plot as sampled data
+
     return 0;
 }   // the defaultFunction is destroyed here so its destructor runs and saves the plot
